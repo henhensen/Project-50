@@ -1,73 +1,48 @@
-# React + TypeScript + Vite
+# Project 50
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A habit tracker for the "Project 50" challenge: seven daily habits for 50 consecutive days. Sign in, tick off the day, and see streaks, badges, milestones and a weekly summary.
 
-Currently, two official plugins are available:
+Live: https://project-50-two.vercel.app
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## The challenge
 
-## React Compiler
+Every day for 50 calendar days:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. Wake up before 8:00 AM
+2. Morning routine
+3. Exercise
+4. Reading
+5. Skill learning
+6. Healthy diet
+7. Journal
 
-## Expanding the ESLint configuration
+Day 1 is the first check-in. A missed day still counts as a calendar day, so gaps stay visible instead of quietly shifting the finish line. Days are computed in Malaysia time (UTC+8).
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Features
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- **Today:** toggle the seven habits, rate your energy, write a journal line; a celebration when all seven are done.
+- **Dashboard:** a 50-day grid and a stats bar (current day, current streak, longest streak, days completed).
+- **Badges:** First Step, Perfect Day, On Fire, One Week through One Month, and Legend for all 50 days.
+- **Milestones and journal:** a timeline of milestones and every journal entry in one list.
+- **Weekly summary:** a pop-up recap of the past week.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Stack
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+React 19, TypeScript, Vite, Tailwind CSS, Framer Motion, Supabase (email and password auth, Postgres), deployed on Vercel.
+
+Each user can read and write only their own rows: row level security is on for every table (`supabase/migrations/001_initial_schema.sql`). The challenge rules (calendar, streaks, badges, weekly stats) are pure functions in `src/lib/` with unit tests.
+
+## Run locally
+
+```bash
+npm install
+cp .env.local.example .env.local   # add your Supabase project URL and anon key
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Apply `supabase/migrations/001_initial_schema.sql` to your Supabase project first.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm test        # 29 unit tests (Vitest)
+npm run build
 ```
